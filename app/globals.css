@@ -1,0 +1,950 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #667eea;
+  --primary-dark: #5a6fd6;
+  --secondary: #764ba2;
+  --bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --card-bg: #ffffff;
+  --text: #1a1a2e;
+  --text-light: #666;
+  --text-muted: #999;
+  --border: #e8e8f0;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --positive: #059669;
+  --negative: #dc2626;
+  --radius: 12px;
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.12);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg);
+  min-height: 100vh;
+  padding: 24px 16px;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  color: white;
+  margin-bottom: 32px;
+  padding: 0 16px;
+}
+
+.header h1 {
+  font-size: 2.2em;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.header p {
+  font-size: 1.05em;
+  opacity: 0.9;
+}
+
+/* Cards */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 28px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.card h2 {
+  font-size: 1.3em;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+
+.card-header h2 {
+  margin-bottom: 0;
+}
+
+.section-desc {
+  color: var(--text-light);
+  font-size: 0.9em;
+  margin-bottom: 16px;
+}
+
+/* Finn Scraper */
+.finn-scraper h2 {
+  margin-bottom: 12px;
+}
+
+.scraper-group {
+  display: flex;
+  gap: 10px;
+}
+
+.scraper-group input {
+  flex: 1;
+  padding: 14px 16px;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  font-size: 0.95em;
+  font-family: 'SF Mono', SFMono-Regular, Consolas, monospace;
+  transition: border-color 0.2s;
+}
+
+.scraper-group input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+}
+
+/* Buttons */
+.btn-primary {
+  padding: 14px 28px;
+  background: var(--bg);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.95em;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-secondary {
+  padding: 10px 20px;
+  background: #f0f0f8;
+  color: var(--primary);
+  border: 2px solid var(--primary);
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.85em;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-secondary:hover {
+  background: var(--primary);
+  color: white;
+}
+
+.btn-text {
+  background: none;
+  border: none;
+  color: var(--primary);
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.9em;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.btn-text:hover {
+  background: #f0f0f8;
+}
+
+/* Spinner */
+.spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Error & Hints */
+.error-message {
+  color: var(--danger);
+  font-size: 0.9em;
+  margin-top: 10px;
+  padding: 10px 14px;
+  background: #fef2f2;
+  border-radius: 8px;
+  border-left: 3px solid var(--danger);
+}
+
+.hint {
+  color: var(--text-muted);
+  font-size: 0.82em;
+  margin-top: 10px;
+  font-style: italic;
+}
+
+/* Listing Hero */
+.listing-hero {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.listing-images {
+  flex: 0 0 300px;
+}
+
+.listing-main-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 8px;
+}
+
+.listing-thumbnails {
+  display: flex;
+  gap: 6px;
+}
+
+.listing-thumb {
+  flex: 1;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.listing-title-block {
+  flex: 1;
+  min-width: 200px;
+}
+
+.area-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8em;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.listing-title-block h3 {
+  font-size: 1.15em;
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+
+.address {
+  color: var(--text-light);
+  font-size: 0.95em;
+  margin-bottom: 8px;
+}
+
+.finn-link {
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.9em;
+  text-decoration: none;
+}
+
+.finn-link:hover {
+  text-decoration: underline;
+}
+
+/* Data Grid */
+.data-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.data-grid.compact {
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+
+.data-item {
+  background: #f8f9fc;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border-left: 3px solid var(--border);
+}
+
+.data-item.highlight {
+  border-left-color: var(--primary);
+  background: #f0f2ff;
+}
+
+.data-item.positive {
+  border-left-color: var(--success);
+}
+
+.data-item.negative {
+  border-left-color: var(--danger);
+}
+
+.data-label {
+  display: block;
+  font-size: 0.78em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.data-value {
+  font-size: 1.15em;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.positive-text { color: var(--positive); }
+.negative-text { color: var(--negative); }
+
+/* Energy Rating */
+.energy-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 1em;
+  color: white;
+}
+
+.energy-a { background: #22c55e; }
+.energy-b { background: #84cc16; }
+.energy-c { background: #eab308; }
+.energy-d { background: #f97316; }
+.energy-e { background: #ef4444; }
+.energy-f { background: #dc2626; }
+.energy-g { background: #991b1b; }
+
+/* Facilities */
+.facilities {
+  margin-bottom: 16px;
+}
+
+.facility-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.facility-tag {
+  background: #f0f2ff;
+  color: var(--primary-dark);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.82em;
+  font-weight: 500;
+}
+
+/* Description */
+.description-block {
+  margin-top: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+
+.description-block summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.description-block p {
+  margin-top: 12px;
+  color: var(--text-light);
+  font-size: 0.9em;
+  line-height: 1.7;
+  white-space: pre-line;
+}
+
+/* Rent Estimate */
+.rent-range {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.rent-value {
+  flex: 1;
+  text-align: center;
+  padding: 20px 16px;
+  border-radius: 10px;
+  background: #f8f9fc;
+}
+
+.rent-value.low {
+  border-bottom: 3px solid var(--warning);
+}
+
+.rent-value.mid {
+  border-bottom: 3px solid var(--primary);
+  background: #f0f2ff;
+}
+
+.rent-value.high {
+  border-bottom: 3px solid var(--success);
+}
+
+.rent-label {
+  display: block;
+  font-size: 0.8em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.rent-amount {
+  font-size: 1.4em;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.confidence-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.confidence-badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8em;
+  font-weight: 600;
+}
+
+.confidence-badge.high { background: #d1fae5; color: #065f46; }
+.confidence-badge.medium { background: #fef3c7; color: #92400e; }
+.confidence-badge.low { background: #fef2f2; color: #991b1b; }
+
+.confidence-note {
+  font-size: 0.85em;
+  color: var(--text-muted);
+}
+
+/* Comparables */
+.comparables-section {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+}
+
+.comparables-section summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9em;
+}
+
+.comparables-list {
+  margin-top: 12px;
+}
+
+.comparable-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.85em;
+  flex-wrap: wrap;
+}
+
+.comparable-item:last-child {
+  border-bottom: none;
+}
+
+.comp-title {
+  flex: 1;
+  min-width: 150px;
+  color: var(--text);
+}
+
+.comp-price {
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.comp-size {
+  color: var(--text-muted);
+}
+
+.comp-source {
+  background: #f0f0f8;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.85em;
+  color: var(--text-muted);
+}
+
+.comp-link {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* Manual Rent */
+.manual-rent {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.manual-rent label {
+  display: block;
+  font-size: 0.85em;
+  font-weight: 600;
+  color: var(--text-light);
+  margin-bottom: 8px;
+}
+
+.manual-rent-input {
+  display: flex;
+  gap: 10px;
+}
+
+.manual-rent-input input {
+  flex: 1;
+  max-width: 200px;
+  padding: 10px 14px;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.95em;
+}
+
+.manual-rent-input input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+/* Risk & Recommendation */
+.risk-row {
+  margin-bottom: 12px;
+}
+
+.risk-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 0.85em;
+}
+
+.risk-badge.low { background: #d1fae5; color: #065f46; }
+.risk-badge.medium { background: #fef3c7; color: #92400e; }
+.risk-badge.high { background: #fef2f2; color: #991b1b; }
+
+.recommendation {
+  padding: 16px 20px;
+  border-radius: 10px;
+  font-size: 1em;
+  font-weight: 500;
+  margin-bottom: 24px;
+  border-left: 4px solid var(--primary);
+  background: #f0f2ff;
+}
+
+.recommendation.high {
+  background: #fef2f2;
+  border-left-color: var(--danger);
+}
+
+.recommendation.low {
+  background: #d1fae5;
+  border-left-color: var(--success);
+}
+
+/* Metrics Grid */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.metric {
+  background: #f8f9fc;
+  padding: 18px 16px;
+  border-radius: 10px;
+  text-align: center;
+  border-top: 3px solid var(--border);
+}
+
+.metric.positive { border-top-color: var(--success); }
+.metric.negative { border-top-color: var(--danger); }
+
+.metric-label {
+  display: block;
+  font-size: 0.75em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.metric-value {
+  font-size: 1.5em;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.metric.positive .metric-value { color: var(--positive); }
+.metric.negative .metric-value { color: var(--negative); }
+
+/* Breakdown */
+.breakdown-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.breakdown-section {
+  background: #f8f9fc;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.breakdown-section.income { border-left: 3px solid var(--success); }
+.breakdown-section.expenses { border-left: 3px solid var(--danger); }
+
+.breakdown-section h3 {
+  font-size: 0.95em;
+  margin-bottom: 12px;
+}
+
+.breakdown-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 0.9em;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.breakdown-row:last-child {
+  border-bottom: none;
+}
+
+.breakdown-row.total {
+  font-weight: 700;
+  border-top: 2px solid var(--border);
+  margin-top: 6px;
+  padding-top: 10px;
+}
+
+.breakdown-row.subtle {
+  color: var(--text-muted);
+  font-size: 0.85em;
+}
+
+/* Mortgage */
+.mortgage-section {
+  background: #f8f9fc;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 24px;
+}
+
+.mortgage-section h3 {
+  margin-bottom: 16px;
+}
+
+.mortgage-params {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  align-items: flex-end;
+}
+
+.param-group {
+  flex: 1;
+  min-width: 120px;
+}
+
+.param-group label {
+  display: block;
+  font-size: 0.78em;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.param-group input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.9em;
+}
+
+.param-group input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.mortgage-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+/* Tax */
+.tax-section {
+  margin-bottom: 24px;
+}
+
+.tax-section h3 {
+  margin-bottom: 12px;
+}
+
+/* Pros & Cons */
+.pros-cons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.pros-section, .cons-section {
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.pros-section {
+  background: #f0fdf4;
+  border-left: 3px solid var(--success);
+}
+
+.cons-section {
+  background: #fef2f2;
+  border-left: 3px solid var(--danger);
+}
+
+.pros-section h3 { color: var(--positive); margin-bottom: 12px; font-size: 1em; }
+.cons-section h3 { color: var(--negative); margin-bottom: 12px; font-size: 1em; }
+
+.pros-section ul, .cons-section ul {
+  list-style: none;
+}
+
+.pros-section li, .cons-section li {
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  font-size: 0.9em;
+}
+
+.pros-section li:last-child, .cons-section li:last-child {
+  border-bottom: none;
+}
+
+li.muted {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* Renovation */
+.renovation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.renovation-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  transition: all 0.2s;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.renovation-item.enabled {
+  border-color: var(--primary);
+  background: #f8f9ff;
+}
+
+.renovation-toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  flex: 1;
+  min-width: 250px;
+}
+
+.renovation-toggle input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--primary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.renovation-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.renovation-name {
+  font-weight: 600;
+  font-size: 0.95em;
+}
+
+.renovation-desc {
+  font-size: 0.8em;
+  color: var(--text-muted);
+}
+
+.renovation-numbers {
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+  font-size: 0.82em;
+}
+
+.reno-cost { color: var(--negative); }
+.reno-value { color: var(--positive); }
+
+.renovation-summary {
+  background: #f0f2ff;
+  padding: 20px;
+  border-radius: 10px;
+  border: 2px solid var(--primary);
+}
+
+.renovation-summary h3 {
+  margin-bottom: 12px;
+  font-size: 1em;
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 48px 24px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius);
+  color: white;
+  backdrop-filter: blur(10px);
+}
+
+.empty-icon {
+  font-size: 3em;
+  margin-bottom: 16px;
+}
+
+.empty-state h3 {
+  font-size: 1.3em;
+  margin-bottom: 8px;
+}
+
+.empty-state p {
+  opacity: 0.85;
+  margin-bottom: 32px;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.feature {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 14px 16px;
+  border-radius: 10px;
+  font-size: 0.9em;
+}
+
+.feature-icon {
+  font-size: 1.3em;
+  flex-shrink: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .header h1 {
+    font-size: 1.6em;
+  }
+
+  .scraper-group {
+    flex-direction: column;
+  }
+
+  .listing-hero {
+    flex-direction: column;
+  }
+
+  .listing-images {
+    flex: none;
+    width: 100%;
+  }
+
+  .breakdown-grid,
+  .pros-cons {
+    grid-template-columns: 1fr;
+  }
+
+  .metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .data-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .rent-range {
+    flex-direction: column;
+  }
+
+  .mortgage-params {
+    flex-direction: column;
+  }
+}
